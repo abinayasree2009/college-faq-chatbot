@@ -1,0 +1,29 @@
+import streamlit as st
+
+st.title("College FAQ Chatbot")
+st.write("Ask me about timing, library, fees, canteen etc.")
+
+faq = {
+    "what is the college timing": "College timing is 9 AM to 4 PM, Monday to Saturday.",
+    "where is the library": "Library is in Block B, 2nd floor. Open 8 AM to 6 PM.",
+    "how to apply for leave": "You can apply leave in the student portal or ask your class advisor.",
+    "what is the fees": "Fees details you can check in the office or student portal.",
+    "where is the canteen": "Canteen is near the main gate, open 8 AM to 5 PM.",
+    "how to get bonafide": "Go to office with your ID card, you will get it in 2 days.",
+    "what are the courses": "We have B.Sc, B.Com, BBA, BCA and other courses.",
+    "where is the exam hall": "Exam hall details will be in your hall ticket.",
+    "how to contact principal": "You can meet principal in office hours 10 AM to 12 PM.",
+    "what is the bus route": "Bus route details are in the transport office.",
+    "hi": "Hello! Welcome to College FAQ Bot.",
+    "hello": "Hello! How can I help you?",
+    "bye": "Bye! Have a great day!"
+}
+
+user = st.text_input("You: ")
+
+if user:
+    user = user.lower().strip()
+    if user in faq:
+        st.success(f"Bot: {faq[user]}")
+    else:
+        st.warning("Bot: Sorry, I don't know that
