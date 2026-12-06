@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>College FAQ Chatbot</title>
+<style>
+body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+.chat { background: white; padding: 20px; border-radius: 10px; max-width: 500px; margin: auto; }
+input { width: 70%; padding: 10px; }
+button { padding: 10px; background: blue; color: white; border: none; }
+</style>
+</head>
+<body>
+<div class="chat">
+<h2>College FAQ Chatbot</h2>
+<p>Ask about timing, library, fees, canteen</p>
+<input id="q" placeholder="Type your question...">
+<button onclick="ask()">Ask</button>
+<p id="a"></p>
+</div>
+<script>
+function ask() {
+  let q = document.getElementById("q").value.toLowerCase();
+  let ans = "Sorry, I don't know that. Try asking about timing, library, fees.";
+  if(q.includes("timing")) ans = "College timing is 9 AM to 4 PM.";
+  if(q.includes("library")) ans = "Library is in Block B, 2nd floor.";
+  if(q.includes("canteen")) ans = "Canteen is near main gate.";
+  if(q.includes("fees")) ans = "Fees details in office or student portal.";
+  if(q.includes("hi") || q.includes("hello")) ans = "Hello! How can I help you?";
+  document.getElementById("a").innerText = "Bot: " + ans;
+}
+</script>
+</body>
+</html>
